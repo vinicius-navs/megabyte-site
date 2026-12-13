@@ -1,0 +1,78 @@
+# ---------------------------------------------------------------
+# MegaByte — ambiente completo com Docker Compose
+#   db        PostgreSQL (somente rede interna)
+#   migrate   aplica as migrations e cadastra os serviços (roda uma vez)
+#   backend   API Express
+#   frontend  Nginx servindo o site e encaminhando /api para o backend
+#
+# Uso:  cp .env.example .env  (defina POSTGRES_PASSWORD)  →  docker compose up -d --build
+# ---------------------------------------------------------------
+name: megabyte
+
+x-database-url: &database-url postgresql://${POSTGRES_USER:-megabyte}:${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD no arquivo .env}@db:5432/${POSTGRES_DB:-megabyte}?schema=public
+
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-megabyte}
+      POSTGRES_USER: ${POSTGRES_USER:-megabyte}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD no arquivo .env}
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    # Sem "ports": o banco não fica exposto fora da rede do Compose.
+
+  migrate:
+    build:
+      context: ./backend
+      target: build
+    command: ['sh', '-c', 'npx prisma migrate deploy && npm run db:seed']
+    environment:
+      DATABASE_URL: *database-url
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: 'no'
+
+  backend:
+    build:
+      context: ./backend
+      target: runtime
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3333
+      DATABASE_URL: *database-url
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080}
+      TRUST_PROXY: 1
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_SITE_URL: ${SITE_URL:-}
+        VITE_API_URL: /api/v1
+        VITE_WHATSAPP_NUMBER: ${WHATSAPP_NUMBER:-5534988785335}
+        VITE_INSTAGRAM_URL: ${INSTAGRAM_URL:-}
+        VITE_INSTAGRAM_HANDLE: ${INSTAGRAM_HANDLE:-}
+        VITE_CONTACT_EMAIL: ${CONTACT_EMAIL:-}
+    restart: unless-stopped
+    ports:
+      - '${HTTP_PORT:-8080}:80'
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  db-data:

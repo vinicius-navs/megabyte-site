@@ -1,0 +1,343 @@
+@import 'tailwindcss';
+
+/* ==========================================================================
+   MegaByte — Design System
+   Tokens semânticos em CSS variables: cada tema define seus próprios valores
+   e todos os componentes usam apenas os tokens (bg-bg, text-fg, border-line…).
+   Não há inversão automática de cores: o tema escuro é projetado à parte.
+   ========================================================================== */
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* ---------- Fontes auto-hospedadas (SIL OFL 1.1) ---------- */
+@font-face {
+  font-family: 'Anton';
+  src: url('/fonts/anton-latin-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist';
+  src: url('/fonts/geist-latin-var.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('/fonts/geist-mono-latin-var.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Temas ---------- */
+:root,
+[data-theme='light'] {
+  --bg: #f8f7f3; /* branco quente — família do creme da logo */
+  --surface: #ffffff;
+  --surface-2: #efede7;
+  --surface-3: #e7e4dc;
+  --fg: #0e0e0c;
+  --fg-muted: #57544d;
+  --fg-subtle: #67635d;
+  --line: #e2dfd7;
+  --line-strong: #cbc7bd;
+  --ink: #0e0e0c; /* botões primários */
+  --ink-fg: #f8f7f3;
+  --ink-hover: #2a2926;
+  --accent: #c7351f; /* vermelho "byte": uso pontual */
+  --accent-fg: #ffffff;
+  --accent-soft: rgb(199 53 31 / 0.09);
+  --danger: #b42318;
+  --danger-soft: rgb(180 35 24 / 0.07);
+  --success: #157a3d;
+  --success-soft: rgb(21 122 61 / 0.08);
+  --wave: #efede7;
+  --shadow-color: 30 25 15;
+  --image-blend: multiply;
+}
+
+[data-theme='dark'] {
+  --bg: #0a0a09;
+  --surface: #121211;
+  --surface-2: #181816;
+  --surface-3: #22221f;
+  --fg: #f1ede3; /* creme da logo */
+  --fg-muted: #aaa59a;
+  --fg-subtle: #8f8b80;
+  --line: #242421;
+  --line-strong: #35342f;
+  --ink: #f1ede3;
+  --ink-fg: #0a0a09;
+  --ink-hover: #ffffff;
+  --accent: #e5533a;
+  --accent-fg: #0a0a09;
+  --accent-soft: rgb(229 83 58 / 0.12);
+  --danger: #ff7a66;
+  --danger-soft: rgb(255 122 102 / 0.1);
+  --success: #5fcf8a;
+  --success-soft: rgb(95 207 138 / 0.1);
+  --wave: #141413;
+  --shadow-color: 0 0 0;
+  --image-blend: lighten;
+}
+
+@theme {
+  --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --breakpoint-xs: 30rem;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-rise: rise 0.75s var(--ease-out-expo) both;
+  --animate-fade-up: fade-up 0.6s var(--ease-out-quint) both;
+  --animate-fade-in: fade-in 0.6s var(--ease-out-quint) both;
+  --animate-scale-in: scale-in 0.9s var(--ease-out-expo) both;
+  --animate-draw: draw 1.2s var(--ease-out-quint) both;
+
+  @keyframes rise {
+    from {
+      transform: translateY(105%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.965);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-fg: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-subtle: var(--fg-subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-fg: var(--ink-fg);
+  --color-ink-hover: var(--ink-hover);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-wave: var(--wave);
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-fg);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  [id] {
+    scroll-margin-top: 5.5rem;
+  }
+  [tabindex='-1']:focus {
+    outline: none;
+  }
+  img {
+    user-select: none;
+  }
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+  }
+}
+
+/* ---------- Utilitários da marca ---------- */
+@utility container-site {
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+/* Títulos condensados (referência editorial) */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: 0.004em;
+  font-kerning: normal;
+}
+
+/* Rótulos técnicos em mono */
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+@utility text-balance-pretty {
+  text-wrap: balance;
+}
+
+/* Sombra suave que respeita o tema */
+@utility shadow-soft {
+  box-shadow:
+    0 1px 2px rgb(var(--shadow-color) / 0.04),
+    0 8px 24px -12px rgb(var(--shadow-color) / 0.12);
+}
+@utility shadow-lift {
+  box-shadow:
+    0 2px 4px rgb(var(--shadow-color) / 0.05),
+    0 24px 48px -20px rgb(var(--shadow-color) / 0.28);
+}
+
+/* Fotos de fundo branco/preto fundidas ao fundo do site em cada tema */
+@utility blend-theme {
+  mix-blend-mode: var(--image-blend);
+}
+
+/* Imagem por tema via background: só a imagem do tema ativo é baixada */
+@utility themed-image {
+  background-image: var(--img-light);
+  background-repeat: no-repeat;
+  &:where([data-theme='dark'] *) {
+    background-image: var(--img-dark);
+  }
+}
+
+/* Texto corrido (política de privacidade, páginas de conteúdo) */
+@utility prose-site {
+  color: var(--muted);
+  line-height: 1.7;
+  & > * + * {
+    margin-top: 1rem;
+  }
+  & strong {
+    color: var(--fg);
+    font-weight: 600;
+  }
+  & ul {
+    display: grid;
+    gap: 0.6rem;
+  }
+  & li {
+    position: relative;
+    padding-left: 1.25rem;
+  }
+  & li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.68em;
+    width: 0.375rem;
+    height: 0.375rem;
+    background: var(--accent);
+  }
+}
+
+/* Logo como máscara: a cor acompanha currentColor/tema */
+@utility logo-mask {
+  background-color: currentColor;
+  mask-repeat: no-repeat;
+  mask-position: left center;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: left center;
+  -webkit-mask-size: contain;
+}
+
+/* ---------- Transição de tema (fallback sem View Transitions API) ---------- */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition:
+    background-color 0.4s var(--ease-out-quint),
+    border-color 0.4s var(--ease-out-quint),
+    color 0.4s var(--ease-out-quint),
+    fill 0.4s var(--ease-out-quint),
+    stroke 0.4s var(--ease-out-quint) !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.42s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

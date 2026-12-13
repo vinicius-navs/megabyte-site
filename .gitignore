@@ -1,0 +1,31 @@
+# Dependências e builds
+node_modules/
+dist/
+dist-ssr/
+coverage/
+*.tsbuildinfo
+
+# Prisma Client gerado
+backend/src/generated/
+
+# PostgreSQL local de desenvolvimento (embedded-postgres)
+backend/.local-postgres/
+
+# Variáveis de ambiente (nunca versionar credenciais)
+.env
+.env.*
+!.env.example
+
+# Logs e sistema
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Configuração local do Claude Code
+.claude/

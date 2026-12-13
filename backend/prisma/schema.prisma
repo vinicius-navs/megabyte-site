@@ -1,0 +1,79 @@
+// =============================================================================
+// MegaByte – Soluções Tecnológicas · Modelagem do banco de dados (PostgreSQL)
+// -----------------------------------------------------------------------------
+// Versão 1: catálogo de serviços + solicitações de orçamento.
+//
+// Preparado para expansão futura (NÃO implementado nesta versão):
+//   - AdminUser / Session ........ autenticação e painel administrativo
+//   - Customer ................... gerenciamento de clientes (QuoteRequest poderá
+//                                  referenciar um Customer)
+//   - Product / Category ......... catálogo de produtos
+//   - Order / OrderItem / Payment  loja virtual e pagamentos
+//
+// Convenções: identificadores em inglês no código, tabelas/colunas em
+// snake_case no banco (@map / @@map), datas em timestamptz.
+// =============================================================================
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Situação de uma solicitação de orçamento.
+/// PENDING = Pendente · IN_PROGRESS = Em atendimento · COMPLETED = Concluído · CANCELED = Cancelado
+enum QuoteStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+  CANCELED
+
+  @@map("quote_status")
+}
+
+/// Serviços oferecidos pela MegaByte. Somente os campos públicos são expostos pela API.
+model Service {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  slug      String   @unique @db.VarChar(80)
+  name      String   @db.VarChar(120)
+  summary   String   @db.VarChar(280)
+  isActive  Boolean  @default(true) @map("is_active")
+  sortOrder Int      @default(0) @map("sort_order")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  quoteRequests QuoteRequest[]
+
+  @@index([isActive, sortOrder])
+  @@map("services")
+}
+
+/// Solicitação de orçamento enviada pelo formulário do site.
+/// Contém dados pessoais (LGPD): nunca exposta por rotas públicas.
+model QuoteRequest {
+  id           String      @id @default(uuid(7)) @db.Uuid
+  /// Código curto e legível informado ao cliente (ex.: MB-7K2Q9D).
+  protocol     String      @unique @db.VarChar(16)
+  customerName String      @map("customer_name") @db.VarChar(120)
+  /// Somente dígitos, com DDD (ex.: 34988785335).
+  phone        String      @db.VarChar(13)
+  email        String?     @db.VarChar(254)
+  serviceId    String      @map("service_id") @db.Uuid
+  service      Service     @relation(fields: [serviceId], references: [id], onDelete: Restrict)
+  description  String      @db.Text
+  status       QuoteStatus @default(PENDING)
+  /// Origem da solicitação (website, whatsapp, balcão...).
+  source       String      @default("website") @db.VarChar(40)
+  /// Momento em que o titular consentiu com o tratamento dos dados (LGPD).
+  consentAt    DateTime    @map("consent_at") @db.Timestamptz(3)
+  createdAt    DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime    @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([status, createdAt])
+  @@index([phone, createdAt])
+  @@index([serviceId])
+  @@map("quote_requests")
+}
