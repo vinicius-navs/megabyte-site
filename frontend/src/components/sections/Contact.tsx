@@ -28,7 +28,7 @@ function ContactRow({
       </span>
       <span className="min-w-0 flex-1">
         <span className="label-mono block text-subtle">{label}</span>
-        <span className="mt-1.5 block text-lg font-medium text-fg">{value}</span>
+        <span className="mt-1.5 block font-medium break-words text-fg sm:text-lg">{value}</span>
         {note && <span className="mt-0.5 block text-sm text-subtle">{note}</span>}
       </span>
       {href && (
@@ -47,13 +47,13 @@ function ContactRow({
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="group/row flex items-center gap-5 py-5"
+          className="group/row flex items-center gap-4 py-4 sm:gap-5 sm:py-5"
         >
           {content}
           <span className="sr-only"> (abre em nova aba)</span>
         </a>
       ) : (
-        <div className="group/row flex items-center gap-5 py-5">{content}</div>
+        <div className="group/row flex items-center gap-4 py-4 sm:gap-5 sm:py-5">{content}</div>
       )}
     </li>
   );
@@ -65,27 +65,28 @@ export function Contact({ initialService }: { initialService?: string }) {
   return (
     <section
       id="contato"
+      data-hide-whatsapp-fab
       aria-labelledby="contato-title"
-      className="border-t border-line py-20 sm:py-24 lg:py-28"
+      className="section-y border-t border-line"
     >
-      <div className="container-site grid gap-14 lg:grid-cols-12 lg:gap-10">
+      <div className="container-site grid gap-12 sm:gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
           <Reveal>
             <SectionLabel index="06">Contato</SectionLabel>
           </Reveal>
           <Reveal delay={0.05}>
-            <h2 id="contato-title" className="display mt-8 text-[clamp(2.5rem,1.3rem+3.3vw,4.5rem)]">
+            <h2 id="contato-title" className="display title-section mt-6 sm:mt-8">
               <DisplayLines lines={['Fale com', 'a MegaByte']} end={<AccentDot />} />
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
-            <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">
+            <p className="mt-6 max-w-md text-[1.0625rem] leading-relaxed text-muted sm:text-lg">
               Envie sua solicitação de orçamento pelo formulário ou chame diretamente no WhatsApp.
             </p>
           </Reveal>
 
           <Reveal delay={0.15}>
-            <ul className="mt-10 border-t border-line">
+            <ul className="mt-8 border-t border-line sm:mt-10">
               <ContactRow
                 icon={<WhatsAppIcon className="size-[18px]" />}
                 label="WhatsApp"
@@ -122,7 +123,7 @@ export function Contact({ initialService }: { initialService?: string }) {
               />
             </ul>
           </Reveal>
-          <Reveal delay={0.2}>
+          <Reveal delay={0.2} className="hidden sm:block">
             <p className="label-mono mt-6 text-subtle">{site.location.coordinates.label}</p>
           </Reveal>
         </div>

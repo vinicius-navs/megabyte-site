@@ -215,11 +215,43 @@
 }
 
 /* ---------- Utilitários da marca ---------- */
+/* Respeita o recorte da tela (notch) no celular deitado: viewport-fit=cover no index.html. */
 @utility container-site {
   width: 100%;
   max-width: 1360px;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 3rem);
+  padding-left: max(clamp(1.25rem, 4vw, 3rem), env(safe-area-inset-left));
+  padding-right: max(clamp(1.25rem, 4vw, 3rem), env(safe-area-inset-right));
+}
+
+/* Respiro vertical das seções: mais curto no celular, cresce com a tela. */
+@utility section-y {
+  padding-block: 4rem;
+  @media (width >= 40rem) {
+    padding-block: 6rem;
+  }
+  @media (width >= 64rem) {
+    padding-block: 7rem;
+  }
+}
+
+/*
+ * Escala dos títulos, mobile first. Abaixo de 640 px o tamanho acompanha a
+ * largura da tela, para a linha mais longa de cada título caber inteira até em
+ * 320 px ("para acompanhar" ≈ 7,3em; "Simples, do contato" ≈ 8em). A partir de
+ * 640 px vale a escala editorial.
+ */
+@utility title-hero {
+  font-size: clamp(2.25rem, 13.2vw - 0.3rem, 3.5rem);
+  @media (width >= 40rem) {
+    font-size: clamp(2.6rem, 0.9rem + 6.3vw, 7rem);
+  }
+}
+@utility title-section {
+  font-size: clamp(2.125rem, 12vw - 0.3rem, 2.75rem);
+  @media (width >= 40rem) {
+    font-size: clamp(2.5rem, 1.3rem + 3.3vw, 4.5rem);
+  }
 }
 
 /* Títulos condensados (referência editorial) */

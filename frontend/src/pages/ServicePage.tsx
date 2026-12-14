@@ -45,29 +45,29 @@ export function ServicePage() {
             </ol>
           </nav>
 
-          <div className="grid gap-12 py-14 lg:grid-cols-12 lg:gap-10 lg:py-20">
+          <div className="grid gap-10 py-10 sm:gap-12 sm:py-14 lg:grid-cols-12 lg:gap-10 lg:py-20">
             <div className="lg:col-span-7">
               <p className="label-mono flex items-center gap-3 text-muted motion-safe:animate-fade-in">
                 <span aria-hidden className="size-1.5 bg-accent" />
                 <span className="text-fg">{service.number}</span>
-                <span aria-hidden className="h-px w-8 bg-line-strong" />
+                <span aria-hidden className="hidden h-px w-8 bg-line-strong xs:block" />
                 Serviço em {site.location.label}
               </p>
               <h1
                 id="servico-title"
-                className="display mt-8 text-[clamp(2.75rem,1.2rem+4.6vw,6rem)] leading-[1.14] text-fg motion-safe:animate-fade-up"
+                className="display mt-6 text-[clamp(2.375rem,1.2rem+4.6vw,6rem)] leading-[1.14] text-fg sm:mt-8 motion-safe:animate-fade-up"
               >
                 {service.name}
                 <span className="text-accent">.</span>
               </h1>
               <p
-                className="mt-8 max-w-xl text-lg leading-relaxed text-muted motion-safe:animate-fade-up"
+                className="mt-6 max-w-xl text-[1.0625rem] leading-relaxed text-muted sm:mt-8 sm:text-lg motion-safe:animate-fade-up"
                 style={{ animationDelay: '120ms' }}
               >
                 {service.description}
               </p>
               <div
-                className="mt-10 flex flex-col gap-3 xs:flex-row xs:flex-wrap motion-safe:animate-fade-up"
+                className="mt-8 flex flex-col gap-3 xs:flex-row xs:flex-wrap sm:mt-10 motion-safe:animate-fade-up"
                 style={{ animationDelay: '220ms' }}
               >
                 <ButtonExternal href={whatsAppUrlForService(service.slug)} size="lg">
@@ -98,14 +98,17 @@ export function ServicePage() {
         </div>
       </section>
 
-      <section aria-labelledby="sinais-title" className="border-t border-line py-20 sm:py-24">
+      <section aria-labelledby="sinais-title" className="section-y border-t border-line">
         <div className="container-site grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Reveal>
               <SectionLabel index="02">Quando procurar</SectionLabel>
             </Reveal>
             <Reveal delay={0.05}>
-              <h2 id="sinais-title" className="display mt-8 text-[clamp(2.25rem,1.3rem+2.6vw,3.75rem)]">
+              <h2
+                id="sinais-title"
+                className="display mt-6 text-[clamp(2.125rem,1.3rem+2.6vw,3.75rem)] sm:mt-8"
+              >
                 <DisplayLines lines={['Situações em que', 'podemos ajudar']} end={<AccentDot />} />
               </h2>
             </Reveal>
@@ -116,10 +119,10 @@ export function ServicePage() {
                 as="li"
                 key={sign}
                 delay={index * 0.05}
-                className="group/row flex items-center gap-5 border-b border-line py-5"
+                className="group/row flex items-center gap-4 border-b border-line py-4 sm:gap-5 sm:py-5"
               >
                 <span className="label-mono w-6 text-subtle">{String(index + 1).padStart(2, '0')}</span>
-                <span className="flex-1 text-lg text-fg">{sign}</span>
+                <span className="flex-1 text-fg sm:text-lg">{sign}</span>
                 <Check
                   aria-hidden
                   className="size-4 text-muted transition-colors duration-300 group-hover/row:text-accent"
@@ -132,17 +135,20 @@ export function ServicePage() {
 
       <HowItWorks index="03" />
 
-      <section aria-labelledby="outros-title" className="border-t border-line py-20 sm:py-24">
+      <section aria-labelledby="outros-title" className="section-y border-t border-line">
         <div className="container-site">
           <Reveal>
             <SectionLabel index="04">Outros serviços</SectionLabel>
           </Reveal>
           <Reveal delay={0.05}>
-            <h2 id="outros-title" className="display mt-8 text-[clamp(2.25rem,1.3rem+2.6vw,3.75rem)]">
+            <h2
+              id="outros-title"
+              className="display mt-6 text-[clamp(2.125rem,1.3rem+2.6vw,3.75rem)] sm:mt-8"
+            >
               Veja também<span className="text-accent">.</span>
             </h2>
           </Reveal>
-          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+          <ul className="mt-8 grid gap-3 sm:mt-12 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-5">
             {others.map((item, index) => (
               <Reveal as="li" key={item.slug} delay={index * 0.05} className="h-full">
                 <ServiceCard service={item} compact />

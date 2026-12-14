@@ -14,25 +14,25 @@ function FooterHeading({ children }: { children: ReactNode }) {
 }
 
 const linkClass =
-  'inline-flex items-center gap-2 py-1 text-[0.9375rem] text-muted transition-colors duration-200 hover:text-fg';
+  'inline-flex items-center gap-2 py-2 text-[0.9375rem] sm:py-1 text-muted transition-colors duration-200 hover:text-fg';
 
 export function Footer() {
   const { whatsapp, instagram, email } = site.contact;
 
   return (
-    <footer className="border-t border-line">
-      <div className="container-site grid gap-12 py-16 md:grid-cols-12 lg:py-20">
+    <footer data-hide-whatsapp-fab className="border-t border-line">
+      <div className="container-site grid gap-10 py-12 sm:gap-12 sm:py-16 md:grid-cols-12 lg:py-20">
         <div className="md:col-span-12 lg:col-span-4">
           <Link to="/" aria-label="MegaByte – Soluções Tecnológicas, página inicial" className="inline-block">
-            <Logo variant="full" decorative className="h-28 text-fg sm:h-32" />
+            <Logo variant="full" decorative className="h-24 text-fg sm:h-32" />
           </Link>
-          <p className="mt-8 max-w-xs text-lg leading-snug font-medium text-fg">{site.slogan}</p>
+          <p className="mt-6 max-w-xs text-lg leading-snug font-medium text-fg sm:mt-8">{site.slogan}</p>
           <BitRule className="mt-6 w-24 text-fg" />
         </div>
 
         <nav aria-label="Navegação do rodapé" className="md:col-span-4 lg:col-span-2">
           <FooterHeading>Navegação</FooterHeading>
-          <ul>
+          <ul className="grid grid-cols-2 gap-x-6 md:block">
             <li>
               <Link to="/" className={linkClass}>
                 Início
@@ -63,7 +63,7 @@ export function Footer() {
 
         <div className="md:col-span-4 lg:col-span-3">
           <FooterHeading>Contato</FooterHeading>
-          <ul className="space-y-1">
+          <ul className="sm:space-y-1">
             <li>
               <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className={linkClass}>
                 <WhatsAppIcon className="size-4" />
@@ -98,7 +98,7 @@ export function Footer() {
                 href={site.location.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-start gap-2 py-1 text-[0.9375rem] text-muted transition-colors duration-200 hover:text-fg"
+                className="inline-flex items-start gap-2 py-2 text-[0.9375rem] text-muted transition-colors duration-200 hover:text-fg sm:py-1"
               >
                 <MapPin aria-hidden className="mt-[3px] size-4 shrink-0" />
                 <span>
@@ -115,18 +115,18 @@ export function Footer() {
       </div>
 
       <div className="border-t border-line">
-        <div className="container-site flex flex-col gap-4 py-6 text-sm text-subtle sm:flex-row sm:items-center sm:justify-between">
+        <div className="container-site flex flex-col gap-3 py-6 text-sm text-subtle sm:flex-row sm:items-center sm:justify-between sm:gap-4">
           <p>
             © <span suppressHydrationWarning>{new Date().getFullYear()}</span> {site.legalName}. Todos os
             direitos reservados.
           </p>
-          <div className="flex items-center gap-6">
-            <Link to="/privacidade" className="transition-colors hover:text-fg">
+          <div className="flex shrink-0 items-center gap-6 whitespace-nowrap">
+            <Link to="/privacidade" className="py-2 transition-colors hover:text-fg sm:py-0">
               Política de privacidade
             </Link>
             <a
               href="#topo"
-              className="group inline-flex items-center gap-1.5 transition-colors hover:text-fg"
+              className="group inline-flex items-center gap-1.5 py-2 transition-colors hover:text-fg sm:py-0"
             >
               Voltar ao topo
               <ArrowUp aria-hidden className="size-3.5 transition-transform group-hover:-translate-y-0.5" />

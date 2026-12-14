@@ -32,11 +32,14 @@ if (!('IntersectionObserver' in window)) {
       return [];
     }
   }
-  Object.defineProperty(window, 'IntersectionObserver', { writable: true, value: IntersectionObserverStub });
-  Object.defineProperty(globalThis, 'IntersectionObserver', {
-    writable: true,
-    value: IntersectionObserverStub,
-  });
+  // configurable: os testes podem trocar o stub por um controlável (vi.stubGlobal).
+  for (const target of [window, globalThis]) {
+    Object.defineProperty(target, 'IntersectionObserver', {
+      writable: true,
+      configurable: true,
+      value: IntersectionObserverStub,
+    });
+  }
 }
 
 afterEach(() => {

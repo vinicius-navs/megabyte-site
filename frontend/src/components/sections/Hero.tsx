@@ -33,10 +33,14 @@ export function Hero() {
           className="label-mono flex items-center justify-between gap-6 border-b border-line py-4 text-muted motion-safe:animate-fade-in"
           style={delay(80)}
         >
-          <p className="flex items-center gap-3">
-            <span className="whitespace-nowrap text-fg">01 / 06</span>
-            <span aria-hidden className="hidden h-px w-8 shrink-0 bg-line-strong xs:block sm:w-12" />
-            <span>Assistência técnica em informática</span>
+          <p className="flex items-center gap-3 max-[374px]:text-[0.625rem]">
+            {/* No celular fica só o rótulo, em uma linha; o contador entra a partir de 640 px. */}
+            <span className="hidden whitespace-nowrap text-fg sm:inline">01 / 06</span>
+            <span aria-hidden className="hidden h-px w-12 shrink-0 bg-line-strong sm:block" />
+            <span className="flex items-center gap-2.5">
+              <span aria-hidden className="size-1.5 shrink-0 bg-accent sm:hidden" />
+              Assistência técnica em informática
+            </span>
           </p>
           <p className="hidden items-center gap-3 sm:flex">
             <MapPin aria-hidden className="size-3.5" />
@@ -47,9 +51,9 @@ export function Hero() {
           </p>
         </div>
 
-        <div className="relative grid gap-6 pt-10 pb-12 sm:pt-14 lg:grid-cols-12 lg:gap-0 lg:pt-16 lg:pb-16">
+        <div className="relative grid gap-2 pt-8 pb-10 sm:gap-6 sm:pt-14 sm:pb-12 lg:grid-cols-12 lg:gap-0 lg:pt-16 lg:pb-16">
           <div className="relative z-10 lg:col-span-7 lg:pt-4">
-            <h1 id="hero-title" className="display text-[clamp(2.6rem,0.9rem+6.3vw,7rem)] text-fg">
+            <h1 id="hero-title" className="display title-hero text-fg">
               {TITLE_LINES.map((line, index) => (
                 <Fragment key={line}>
                   <span className="-mt-[0.26em] block overflow-hidden pt-[0.26em]">
@@ -71,7 +75,7 @@ export function Hero() {
             </h1>
 
             <p
-              className="mt-8 max-w-[34rem] text-[1.0625rem] lg:max-w-[27rem] xl:max-w-[34rem] leading-relaxed text-muted sm:text-lg motion-safe:animate-fade-up"
+              className="mt-6 max-w-[34rem] text-[1.0625rem] leading-relaxed text-muted sm:mt-8 sm:text-lg lg:max-w-[27rem] xl:max-w-[34rem] motion-safe:animate-fade-up"
               style={delay(520)}
             >
               Na MegaByte, oferecemos soluções tecnológicas com qualidade, confiança e atendimento
@@ -80,7 +84,7 @@ export function Hero() {
             </p>
 
             <div
-              className="mt-9 flex flex-col gap-3 xs:flex-row xs:flex-wrap motion-safe:animate-fade-up"
+              className="mt-8 flex flex-col gap-3 xs:flex-row xs:flex-wrap sm:mt-9 motion-safe:animate-fade-up"
               style={delay(640)}
             >
               <ButtonExternal href={buildWhatsAppUrl()} size="lg">
@@ -107,7 +111,7 @@ export function Hero() {
 
           {/* Composição visual: disco + órbita + foto fundida ao tema */}
           <div className="relative lg:col-span-5 lg:-ml-20">
-            <div className="relative mx-auto aspect-[764/1024] w-full max-w-[460px] sm:max-w-[520px] lg:-mt-6 lg:max-w-none">
+            <div className="relative mx-auto aspect-[764/1024] w-full max-w-[420px] sm:max-w-[520px] lg:-mt-6 lg:max-w-none">
               <m.div
                 aria-hidden
                 style={{ y: discY }}

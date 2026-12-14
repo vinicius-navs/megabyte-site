@@ -49,7 +49,7 @@ export function ContactForm({
   const viaWhatsApp = channel === 'whatsapp';
 
   return (
-    <div className="relative rounded-[4px] border border-line bg-surface p-6 shadow-soft sm:p-8 lg:p-10">
+    <div className="relative rounded-[4px] border border-line bg-surface p-5 shadow-soft sm:p-8 lg:p-10">
       <AnimatePresence mode="wait" initial={false}>
         {status === 'success' && receipt ? (
           <m.div
@@ -61,7 +61,7 @@ export function ContactForm({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.4, ease: EASE_OUT }}
-            className="flex min-h-[32rem] scroll-mt-[5.5rem] flex-col justify-center outline-none"
+            className="flex min-h-[26rem] scroll-mt-[5.5rem] flex-col justify-center outline-none sm:min-h-[32rem]"
           >
             <span className="grid size-14 place-items-center rounded-full bg-success-soft text-success">
               <CircleCheck aria-hidden className="size-7" strokeWidth={1.75} />
@@ -106,7 +106,7 @@ export function ContactForm({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.4, ease: EASE_OUT }}
-            className="flex min-h-[32rem] scroll-mt-[5.5rem] flex-col justify-center outline-none"
+            className="flex min-h-[26rem] scroll-mt-[5.5rem] flex-col justify-center outline-none sm:min-h-[32rem]"
           >
             <span className="grid size-14 place-items-center rounded-full bg-success-soft text-success">
               <WhatsAppIcon className="size-7" />
@@ -150,7 +150,7 @@ export function ContactForm({
               </p>
             </div>
 
-            <div className="mt-8 grid gap-6 sm:grid-cols-2">
+            <div className="mt-6 grid gap-5 sm:mt-8 sm:grid-cols-2 sm:gap-6">
               <Field id={id('name')} label="Nome" required error={errors.name} className="sm:col-span-2">
                 <TextInput
                   id={id('name')}
@@ -331,7 +331,7 @@ export function ContactForm({
               )}
             </div>
 
-            <div className="mt-8 flex flex-col-reverse gap-4 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-6 flex flex-col-reverse gap-4 border-t border-line pt-6 sm:mt-8 sm:flex-row sm:items-center sm:justify-between sm:pt-8">
               {viaWhatsApp ? (
                 <p className="max-w-xs text-sm leading-relaxed text-muted">
                   Ao enviar, o WhatsApp abre com a sua mensagem pronta.

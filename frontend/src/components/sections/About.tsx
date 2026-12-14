@@ -27,17 +27,17 @@ export function About() {
   return (
     <section id="sobre" aria-labelledby="sobre-title" className="border-t border-line">
       <div className="container-site grid lg:grid-cols-12">
-        <div className="py-16 sm:py-20 lg:col-span-7 lg:py-24 lg:pr-12 xl:col-span-5">
+        <div className="pt-16 pb-10 sm:py-20 lg:col-span-7 lg:py-24 lg:pr-12 xl:col-span-5">
           <Reveal>
             <SectionLabel index="02">Sobre a MegaByte</SectionLabel>
           </Reveal>
           <Reveal delay={0.05}>
-            <h2 id="sobre-title" className="display mt-8 text-[clamp(2.5rem,1.3rem+3.3vw,4.5rem)]">
+            <h2 id="sobre-title" className="display title-section mt-6 sm:mt-8">
               <DisplayLines lines={['Tecnologia', 'com transparência']} end={<AccentDot />} />
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
-            <p className="mt-8 max-w-md text-lg leading-relaxed text-fg">
+            <p className="mt-6 max-w-md text-[1.0625rem] leading-relaxed text-fg sm:mt-8 sm:text-lg">
               A MegaByte é uma empresa de tecnologia de {site.location.label} que cuida de computadores e
               notebooks — da manutenção do dia a dia à montagem de máquinas sob medida.
             </p>
@@ -48,7 +48,7 @@ export function About() {
               antes de qualquer serviço, para decidir com tranquilidade.
             </p>
           </Reveal>
-          <Reveal delay={0.2} className="mt-10">
+          <Reveal delay={0.2} className="mt-8 sm:mt-10">
             <ButtonExternal href={buildWhatsAppUrl()} variant="secondary">
               Fale com a MegaByte
             </ButtonExternal>
@@ -59,13 +59,14 @@ export function About() {
           delay={0.1}
           className="relative border-line lg:col-span-5 lg:border-l lg:py-24 lg:pl-8 xl:col-span-4 xl:border-r xl:pr-8"
         >
-          <figure className="relative mx-auto max-w-sm sm:max-w-md lg:max-w-none">
+          <figure className="relative mx-auto sm:max-w-md lg:max-w-none">
             <div className="overflow-hidden border border-line bg-surface">
               <ThemedImage
                 light="/images/peripherals-light.webp"
                 dark="/images/peripherals-dark.webp"
                 alt="Teclado, mouse, headset e placa de vídeo dispostos sobre blocos"
-                className="aspect-[620/832] w-full transition-[scale] duration-[1.2s] ease-[var(--ease-out-expo)] hover:scale-[1.03]"
+                position="center 58%"
+                className="aspect-[4/3] w-full sm:aspect-[620/832] transition-[scale] duration-[1.2s] ease-[var(--ease-out-expo)] hover:scale-[1.03]"
               />
             </div>
             <figcaption className="label-mono mt-4 flex items-start justify-between gap-4 text-subtle">
@@ -75,7 +76,7 @@ export function About() {
           </figure>
         </Reveal>
 
-        <div className="py-16 sm:py-20 lg:col-span-12 lg:border-t lg:border-line lg:pt-12 lg:pb-20 xl:col-span-3 xl:border-t-0 xl:py-24 xl:pl-8">
+        <div className="pt-12 pb-16 sm:py-20 lg:col-span-12 lg:border-t lg:border-line lg:pt-12 lg:pb-20 xl:col-span-3 xl:border-t-0 xl:py-24 xl:pl-8">
           <Reveal>
             <h3 className="label-mono text-muted">Nosso compromisso</h3>
           </Reveal>

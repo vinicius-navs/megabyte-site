@@ -44,28 +44,31 @@ export function HowItWorks({ index = '05' }: { index?: string }) {
     <section
       id="como-funciona"
       aria-labelledby="como-funciona-title"
-      className="border-t border-line py-20 sm:py-24 lg:py-28"
+      className="section-y border-t border-line"
     >
       <div className="container-site">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+        <div className="grid gap-6 sm:gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <Reveal>
               <SectionLabel index={index}>Como funciona</SectionLabel>
             </Reveal>
             <Reveal delay={0.05}>
-              <h2 id="como-funciona-title" className="display mt-8 text-[clamp(2.5rem,1.3rem+3.3vw,4.5rem)]">
+              <h2 id="como-funciona-title" className="display title-section mt-6 sm:mt-8">
                 <DisplayLines lines={['Simples, do contato', 'à conclusão']} end={<AccentDot />} />
               </h2>
             </Reveal>
           </div>
           <Reveal delay={0.1} className="lg:col-span-5 lg:pb-2">
-            <p className="max-w-md text-lg leading-relaxed text-muted lg:ml-auto">
+            <p className="max-w-md text-[1.0625rem] leading-relaxed text-muted sm:text-lg lg:ml-auto">
               Um processo claro em cinco etapas, para você saber exatamente o que esperar.
             </p>
           </Reveal>
         </div>
 
-        <ol ref={listRef} className="relative mt-16 grid gap-10 lg:mt-20 lg:grid-cols-5 lg:gap-6">
+        <ol
+          ref={listRef}
+          className="relative mt-12 grid gap-8 sm:mt-16 sm:gap-10 lg:mt-20 lg:grid-cols-5 lg:gap-6"
+        >
           {/* Linha do processo: horizontal no desktop, vertical no mobile */}
           <span
             aria-hidden

@@ -132,10 +132,10 @@ const SECTIONS: { id: string; title: string; body: ReactNode }[] = [
 export function PrivacyPage() {
   return (
     <article aria-labelledby="privacidade-title" className="pt-16 lg:pt-[72px]">
-      <div className="container-site grid gap-12 py-16 sm:py-20 lg:grid-cols-12 lg:gap-10">
+      <div className="container-site grid gap-10 py-12 sm:gap-12 sm:py-20 lg:grid-cols-12 lg:gap-10">
         <header className="lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
           <SectionLabel index="LGPD">Privacidade</SectionLabel>
-          <h1 id="privacidade-title" className="display mt-8 text-[clamp(2.5rem,1.4rem+3.2vw,4.5rem)]">
+          <h1 id="privacidade-title" className="display title-section mt-6 sm:mt-8">
             <DisplayLines lines={['Política de', 'privacidade']} end={<AccentDot />} />
           </h1>
           <p className="label-mono mt-6 text-subtle">Última atualização: {LAST_UPDATE}</p>
@@ -157,25 +157,28 @@ export function PrivacyPage() {
         </header>
 
         <div className="lg:col-span-8">
-          <p className="text-lg leading-relaxed text-fg">
+          <p className="text-[1.0625rem] leading-relaxed text-fg sm:text-lg">
             Esta política explica como a <strong>{site.legalName}</strong>, de {site.location.label}, trata os
             dados pessoais enviados por este site, em conformidade com a Lei Geral de Proteção de Dados (Lei
             nº 13.709/2018).
           </p>
 
-          <div className="mt-12 border-t border-line">
+          <div className="mt-10 border-t border-line sm:mt-12">
             {SECTIONS.map((section, index) => (
               <section
                 key={section.id}
                 id={section.id}
                 aria-labelledby={`${section.id}-title`}
-                className="grid gap-4 border-b border-line py-10 sm:grid-cols-[4rem_1fr]"
+                className="grid gap-3 border-b border-line py-8 sm:grid-cols-[4rem_1fr] sm:gap-4 sm:py-10"
               >
                 <span aria-hidden className="label-mono text-subtle">
                   {String(index + 1).padStart(2, '0')}
                 </span>
                 <div>
-                  <h2 id={`${section.id}-title`} className="text-xl font-semibold tracking-tight text-fg">
+                  <h2
+                    id={`${section.id}-title`}
+                    className="text-lg font-semibold tracking-tight text-fg sm:text-xl"
+                  >
                     {section.title}
                   </h2>
                   <div className="prose-site mt-4">{section.body}</div>

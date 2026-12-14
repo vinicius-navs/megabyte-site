@@ -3,7 +3,7 @@ import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTML
 import { cn } from '@/utils/cn';
 
 const controlBase =
-  'w-full rounded-[3px] border bg-bg text-[0.9375rem] text-fg outline-none transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-subtle focus:border-fg focus:ring-4 focus:ring-accent-soft disabled:opacity-60';
+  'w-full rounded-[3px] border bg-bg text-base text-fg sm:text-[0.9375rem] outline-none transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-subtle focus:border-fg focus:ring-4 focus:ring-accent-soft disabled:opacity-60';
 
 function controlClasses(invalid?: boolean) {
   return cn(controlBase, invalid ? 'border-danger' : 'border-line-strong hover:border-subtle');
