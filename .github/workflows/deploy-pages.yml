@@ -28,10 +28,6 @@ jobs:
     defaults:
       run:
         working-directory: frontend
-    env:
-      BASE_PATH: ${{ vars.BASE_PATH || format('/{0}/', github.event.repository.name) }}
-      VITE_SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
-      VITE_QUOTE_CHANNEL: whatsapp
     steps:
       - uses: actions/checkout@v5
 
@@ -44,7 +40,14 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm test
-      - run: npm run build
+
+      # As variáveis valem só para o build (os testes cobrem os dois modos do formulário).
+      - name: Gerar o site
+        run: npm run build
+        env:
+          BASE_PATH: ${{ vars.BASE_PATH || format('/{0}/', github.event.repository.name) }}
+          VITE_SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+          VITE_QUOTE_CHANNEL: whatsapp
 
       - uses: actions/upload-pages-artifact@v4
         with:

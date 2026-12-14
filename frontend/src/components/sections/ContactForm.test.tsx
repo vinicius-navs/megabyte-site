@@ -31,7 +31,7 @@ describe('<ContactForm />', () => {
   it('valida no navegador e não envia dados inválidos', async () => {
     const calls = mockFetch({ 'GET /api/v1/services': SERVICES_OK });
     const user = userEvent.setup();
-    renderWithProviders(<ContactForm />);
+    renderWithProviders(<ContactForm channel="api" />);
 
     await user.click(screen.getByRole('button', { name: /Enviar solicitação/ }));
 
@@ -45,7 +45,7 @@ describe('<ContactForm />', () => {
   it('aplica a máscara de telefone enquanto digita', async () => {
     mockFetch({ 'GET /api/v1/services': SERVICES_OK });
     const user = userEvent.setup();
-    renderWithProviders(<ContactForm />);
+    renderWithProviders(<ContactForm channel="api" />);
     const phone = screen.getByLabelText(/Telefone ou WhatsApp/);
     await user.type(phone, '34988785335');
     expect(phone).toHaveValue('(34) 98878-5335');
@@ -67,7 +67,7 @@ describe('<ContactForm />', () => {
       },
     });
     const user = userEvent.setup();
-    renderWithProviders(<ContactForm />);
+    renderWithProviders(<ContactForm channel="api" />);
     await fillValidForm(user);
     await user.click(screen.getByRole('button', { name: /Enviar solicitação/ }));
 
@@ -108,7 +108,7 @@ describe('<ContactForm />', () => {
       },
     });
     const user = userEvent.setup();
-    renderWithProviders(<ContactForm />);
+    renderWithProviders(<ContactForm channel="api" />);
     await fillValidForm(user);
     await user.click(screen.getByRole('button', { name: /Enviar solicitação/ }));
 
@@ -123,7 +123,7 @@ describe('<ContactForm />', () => {
       'POST /api/v1/quotes': () => Promise.reject(new TypeError('Failed to fetch')),
     });
     const user = userEvent.setup();
-    renderWithProviders(<ContactForm />);
+    renderWithProviders(<ContactForm channel="api" />);
     await fillValidForm(user);
     await user.click(screen.getByRole('button', { name: /Enviar solicitação/ }));
 
