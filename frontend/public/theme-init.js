@@ -5,6 +5,9 @@
  */
 (function () {
   var root = document.documentElement;
+  // Caminho base deduzido do próprio script ("/" ou "/megabyte-site/" no GitHub Pages).
+  var script = document.currentScript;
+  var base = ((script && script.getAttribute('src')) || '/theme-init.js').replace(/theme-init\.js.*$/, '');
   var theme = 'light';
   try {
     var saved = localStorage.getItem('megabyte-theme');
@@ -18,12 +21,12 @@
   var meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', theme === 'dark' ? '#0A0A09' : '#F8F7F3');
 
-  if (location.pathname === '/') {
+  if (location.pathname === base || location.pathname + '/' === base) {
     var link = document.createElement('link');
     link.rel = 'preload';
     link.as = 'image';
     link.setAttribute('fetchpriority', 'high');
-    link.href = '/images/workstation-' + theme + '.webp';
+    link.href = base + 'images/workstation-' + theme + '.webp';
     document.head.appendChild(link);
   }
 })();

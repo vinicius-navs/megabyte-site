@@ -14,6 +14,8 @@ export default defineConfig(({ mode }) => {
   };
 
   return {
+    // Caminho base: "/" na raiz do domínio; "/megabyte-site/" no GitHub Pages.
+    base: env.BASE_PATH || '/',
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: { '@': path.resolve(import.meta.dirname, 'src') },

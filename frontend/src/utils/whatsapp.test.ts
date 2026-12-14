@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { WHATSAPP_MESSAGES } from '@/config/whatsapp';
 import { SERVICE_SLUGS } from '@/config/services';
-import { buildWhatsAppUrl, whatsAppUrlForService } from './whatsapp';
+import { buildQuoteWhatsAppMessage, buildWhatsAppUrl, whatsAppUrlForService } from './whatsapp';
 
 describe('links do WhatsApp', () => {
   it('usa o número oficial e a mensagem padrão codificada', () => {
@@ -31,5 +31,27 @@ describe('links do WhatsApp', () => {
 
   it('omite o texto quando a mensagem é vazia', () => {
     expect(buildWhatsAppUrl('   ')).toBe('https://wa.me/5534988785335');
+  });
+});
+
+describe('mensagem do formulário pelo WhatsApp', () => {
+  it('inclui os campos preenchidos e omite o e-mail vazio', () => {
+    const values = {
+      name: '  Maria  ',
+      phone: '(34) 98878-5335',
+      email: '',
+      service: 'upgrades',
+      description: 'Trocar o HD por SSD.',
+      consent: true,
+      website: '',
+    };
+    const text = buildQuoteWhatsAppMessage(values, 'Upgrades');
+    expect(text.split('\n')[0]).toBe(WHATSAPP_MESSAGES.quoteIntro);
+    expect(text).toContain('*Nome:* Maria\n');
+    expect(text).toContain('*Serviço:* Upgrades');
+    expect(text).not.toContain('E-mail');
+    expect(buildQuoteWhatsAppMessage({ ...values, email: 'maria@exemplo.com' }, 'Upgrades')).toContain(
+      '*E-mail:* maria@exemplo.com',
+    );
   });
 });

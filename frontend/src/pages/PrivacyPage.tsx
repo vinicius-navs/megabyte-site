@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { ButtonExternal } from '@/components/ui/Button';
 import { SectionLabel } from '@/components/ui/SectionLabel';
+import { QUOTE_CHANNEL } from '@/config/features';
 import { site } from '@/config/site';
 import { buildWhatsAppUrl } from '@/utils/whatsapp';
 import { AccentDot, DisplayLines } from '@/components/ui/DisplayLines';
@@ -11,6 +12,9 @@ import { AccentDot, DisplayLines } from '@/components/ui/DisplayLines';
  */
 const LAST_UPDATE = 'dezembro de 2026';
 
+/** No modo WhatsApp (site sem backend) o formulário não grava nada: os dados seguem pelo WhatsApp. */
+const VIA_WHATSAPP = QUOTE_CHANNEL === 'whatsapp';
+
 const SECTIONS: { id: string; title: string; body: ReactNode }[] = [
   {
     id: 'dados-coletados',
@@ -20,8 +24,10 @@ const SECTIONS: { id: string; title: string; body: ReactNode }[] = [
         <p>
           Coletamos apenas os dados que você informa no formulário de orçamento: <strong>nome</strong>,{' '}
           <strong>telefone/WhatsApp</strong>, <strong>e-mail</strong> (opcional),{' '}
-          <strong>serviço desejado</strong> e a <strong>descrição</strong> da sua necessidade. Também
-          registramos a data e a hora do envio e do seu consentimento.
+          <strong>serviço desejado</strong> e a <strong>descrição</strong> da sua necessidade.{' '}
+          {VIA_WHATSAPP
+            ? 'O site não grava esses dados: o formulário apenas monta uma mensagem no WhatsApp, e ela só chega à MegaByte se você confirmar o envio.'
+            : 'Também registramos a data e a hora do envio e do seu consentimento.'}
         </p>
         <p>
           Não pedimos documentos, senhas ou dados de pagamento pelo site. Evite incluir esse tipo de
@@ -37,7 +43,7 @@ const SECTIONS: { id: string; title: string; body: ReactNode }[] = [
       <ul>
         <li>Responder à sua solicitação e entrar em contato pelo telefone/WhatsApp ou e-mail informado;</li>
         <li>Preparar o orçamento e acompanhar o atendimento do serviço solicitado;</li>
-        <li>Prevenir envios abusivos ou automatizados no formulário.</li>
+        {!VIA_WHATSAPP && <li>Prevenir envios abusivos ou automatizados no formulário.</li>}
       </ul>
     ),
   },
@@ -59,9 +65,10 @@ const SECTIONS: { id: string; title: string; body: ReactNode }[] = [
     body: (
       <>
         <p>
-          Seus dados <strong>não são vendidos nem cedidos</strong> a terceiros para fins de marketing. Eles
-          ficam armazenados no banco de dados do site e são acessados apenas pela equipe da {site.name} para o
-          atendimento.
+          Seus dados <strong>não são vendidos nem cedidos</strong> a terceiros para fins de marketing.{' '}
+          {VIA_WHATSAPP
+            ? `Eles ficam na conversa do WhatsApp com a ${site.name} e são usados apenas pela equipe para o atendimento.`
+            : `Eles ficam armazenados no banco de dados do site e são acessados apenas pela equipe da ${site.name} para o atendimento.`}
         </p>
         <p>
           Ao clicar em um botão de WhatsApp, você é direcionado ao aplicativo do WhatsApp, serviço de
@@ -103,9 +110,9 @@ const SECTIONS: { id: string; title: string; body: ReactNode }[] = [
     title: 'Segurança',
     body: (
       <p>
-        Adotamos medidas técnicas para proteger as informações: conexão criptografada (HTTPS), validação dos
-        dados enviados, limite de envios para evitar abuso e acesso restrito ao banco de dados. Os dados dos
-        clientes nunca ficam disponíveis publicamente no site.
+        {VIA_WHATSAPP
+          ? 'O site é acessado por conexão criptografada (HTTPS) e não armazena os dados digitados no formulário. Os dados dos clientes nunca ficam disponíveis publicamente no site.'
+          : 'Adotamos medidas técnicas para proteger as informações: conexão criptografada (HTTPS), validação dos dados enviados, limite de envios para evitar abuso e acesso restrito ao banco de dados. Os dados dos clientes nunca ficam disponíveis publicamente no site.'}
       </p>
     ),
   },

@@ -9,6 +9,7 @@ import { App } from './App';
 import { absoluteUrl, getLocalBusinessJsonLd, getPageMeta, PUBLIC_ROUTES } from './config/seo';
 import { getServiceBySlug } from './config/services';
 import { site } from './config/site';
+import { ROUTER_BASENAME } from './utils/base-path';
 
 export { PUBLIC_ROUTES };
 export const SITE_URL = site.url;
@@ -100,7 +101,7 @@ function renderHead(url: string) {
 export function render(url: string) {
   const html = renderToString(
     <StrictMode>
-      <StaticRouter location={url}>
+      <StaticRouter basename={ROUTER_BASENAME || undefined} location={`${ROUTER_BASENAME}${url}`}>
         <App />
       </StaticRouter>
     </StrictMode>,

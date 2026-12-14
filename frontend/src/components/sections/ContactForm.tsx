@@ -1,11 +1,11 @@
 import { CircleAlert, CircleCheck, LoaderCircle, RotateCcw, Send } from 'lucide-react';
 import { AnimatePresence, m } from 'motion/react';
-import { useEffect, useRef } from 'react';
 import { Link } from 'react-router';
 import { WhatsAppIcon } from '@/components/ui/BrandIcons';
 import { Button, ButtonExternal } from '@/components/ui/Button';
 import { Checkbox, Field, SelectInput, TextArea, TextInput } from '@/components/ui/FormControls';
 import { describedBy } from '@/utils/aria';
+import { QUOTE_CHANNEL, type QuoteChannel } from '@/config/features';
 import { EASE_OUT } from '@/config/motion';
 import { WHATSAPP_MESSAGES } from '@/config/whatsapp';
 import { QUOTE_FIELD_ID, useQuoteForm } from '@/hooks/useQuoteForm';
@@ -16,17 +16,37 @@ import { buildWhatsAppUrl } from '@/utils/whatsapp';
 
 const id = QUOTE_FIELD_ID;
 
-export function ContactForm({ initialService = '' }: { initialService?: string }) {
-  const { options } = useServiceOptions();
-  const { values, errors, status, serverError, receipt, handleChange, handleBlur, handleSubmit, reset } =
-    useQuoteForm(initialService);
-  const successRef = useRef<HTMLDivElement>(null);
-  const submitting = status === 'submitting';
+/**
+ * Leva o foco (e a rolagem) para a confirmação assim que ela aparece, para que leitores de tela
+ * anunciem o resultado. É uma ref de callback porque o painel só é montado depois da animação de saída.
+ */
+const focusOnMount = (element: HTMLDivElement | null) => {
+  element?.focus();
+};
 
-  // Leva o foco para a confirmação (leitores de tela anunciam o resultado).
-  useEffect(() => {
-    if (status === 'success') successRef.current?.focus();
-  }, [status]);
+export function ContactForm({
+  initialService = '',
+  channel = QUOTE_CHANNEL,
+}: {
+  initialService?: string;
+  /** "api" grava no banco; "whatsapp" abre o WhatsApp com a mensagem pronta (site sem backend). */
+  channel?: QuoteChannel;
+}) {
+  const { options } = useServiceOptions(channel);
+  const {
+    values,
+    errors,
+    status,
+    serverError,
+    receipt,
+    whatsAppUrl,
+    handleChange,
+    handleBlur,
+    handleSubmit,
+    reset,
+  } = useQuoteForm(initialService, channel);
+  const submitting = status === 'submitting';
+  const viaWhatsApp = channel === 'whatsapp';
 
   return (
     <div className="relative rounded-[4px] border border-line bg-surface p-6 shadow-soft sm:p-8 lg:p-10">
@@ -34,14 +54,14 @@ export function ContactForm({ initialService = '' }: { initialService?: string }
         {status === 'success' && receipt ? (
           <m.div
             key="success"
-            ref={successRef}
+            ref={focusOnMount}
             tabIndex={-1}
             role="status"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.4, ease: EASE_OUT }}
-            className="flex min-h-[32rem] flex-col justify-center outline-none"
+            className="flex min-h-[32rem] scroll-mt-[5.5rem] flex-col justify-center outline-none"
           >
             <span className="grid size-14 place-items-center rounded-full bg-success-soft text-success">
               <CircleCheck aria-hidden className="size-7" strokeWidth={1.75} />
@@ -71,6 +91,39 @@ export function ContactForm({ initialService = '' }: { initialService?: string }
               <ButtonExternal href={buildWhatsAppUrl(WHATSAPP_MESSAGES.afterQuote(receipt.protocol))}>
                 Agilizar pelo WhatsApp
               </ButtonExternal>
+              <Button variant="secondary" onClick={reset}>
+                <RotateCcw aria-hidden className="size-4" /> Nova solicitação
+              </Button>
+            </div>
+          </m.div>
+        ) : status === 'success' && whatsAppUrl ? (
+          <m.div
+            key="success-whatsapp"
+            ref={focusOnMount}
+            tabIndex={-1}
+            role="status"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.4, ease: EASE_OUT }}
+            className="flex min-h-[32rem] scroll-mt-[5.5rem] flex-col justify-center outline-none"
+          >
+            <span className="grid size-14 place-items-center rounded-full bg-success-soft text-success">
+              <WhatsAppIcon className="size-7" />
+            </span>
+            <h3 className="display mt-8 text-[clamp(2rem,1.4rem+2vw,3rem)] text-fg">
+              Mensagem pronta no WhatsApp.
+            </h3>
+            <p className="mt-4 max-w-md leading-relaxed text-muted">
+              Abrimos uma conversa com a MegaByte com os dados da sua solicitação.{' '}
+              <strong className="font-medium text-fg">Para concluir, toque em enviar no WhatsApp.</strong>
+            </p>
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-subtle">
+              Se o WhatsApp não abriu, use o botão abaixo.
+            </p>
+
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+              <ButtonExternal href={whatsAppUrl}>Abrir o WhatsApp</ButtonExternal>
               <Button variant="secondary" onClick={reset}>
                 <RotateCcw aria-hidden className="size-4" /> Nova solicitação
               </Button>
@@ -279,17 +332,28 @@ export function ContactForm({ initialService = '' }: { initialService?: string }
             </div>
 
             <div className="mt-8 flex flex-col-reverse gap-4 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
-              <a
-                href={buildWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 text-sm font-medium text-muted transition-colors hover:text-fg"
-              >
-                <WhatsAppIcon className="size-4" />
-                Prefere o WhatsApp?<span className="sr-only"> (abre em nova aba)</span>
-              </a>
+              {viaWhatsApp ? (
+                <p className="max-w-xs text-sm leading-relaxed text-muted">
+                  Ao enviar, o WhatsApp abre com a sua mensagem pronta.
+                </p>
+              ) : (
+                <a
+                  href={buildWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 text-sm font-medium text-muted transition-colors hover:text-fg"
+                >
+                  <WhatsAppIcon className="size-4" />
+                  Prefere o WhatsApp?<span className="sr-only"> (abre em nova aba)</span>
+                </a>
+              )}
               <Button type="submit" size="lg" disabled={submitting} className="sm:min-w-56">
-                {submitting ? (
+                {viaWhatsApp ? (
+                  <>
+                    Enviar pelo WhatsApp <WhatsAppIcon className="size-4" />
+                    <span className="sr-only"> (abre em nova aba)</span>
+                  </>
+                ) : submitting ? (
                   <>
                     <LoaderCircle aria-hidden className="size-4 animate-spin" /> Enviando…
                   </>

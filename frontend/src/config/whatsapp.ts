@@ -14,6 +14,8 @@ export const WHATSAPP_MESSAGES = {
     'diagnostico-tecnico': 'Olá! Gostaria de solicitar um diagnóstico técnico para meu equipamento.',
     'consultoria-de-pecas': 'Olá! Gostaria de ajuda para escolher peças para meu computador.',
   } satisfies Record<ServiceSlug, string>,
+  /** Abertura da mensagem montada pelo formulário quando ele envia pelo WhatsApp. */
+  quoteIntro: 'Olá! Vim pelo site da MegaByte e gostaria de solicitar um orçamento.',
   afterQuote: (protocol: string) =>
     `Olá! Acabei de enviar uma solicitação de orçamento pelo site (protocolo ${protocol}).`,
 } as const;

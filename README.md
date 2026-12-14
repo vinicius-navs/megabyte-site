@@ -119,6 +119,8 @@ cp .env.example .env                        # somente para o Docker Compose
 | --- | --- |
 | `VITE_SITE_URL` | Domínio oficial (canonical, Open Graph, sitemap, JSON-LD) — **pendente** |
 | `VITE_API_URL` | Endereço da API (padrão `/api/v1`) |
+| `VITE_QUOTE_CHANNEL` | `api` (padrão: grava no PostgreSQL) ou `whatsapp` (site sem backend: abre o WhatsApp com a mensagem pronta) |
+| `BASE_PATH` | Caminho base do site (`/`; no GitHub Pages sem domínio próprio, `/megabyte-site/`) |
 | `VITE_WHATSAPP_NUMBER` | WhatsApp internacional só com números (padrão `5534988785335`) |
 | `VITE_INSTAGRAM_URL`, `VITE_INSTAGRAM_HANDLE` | Instagram (padrão: `@mega.byt3`) |
 | `VITE_CONTACT_EMAIL` | E-mail comercial — **pendente** (vazio fica oculto) |
@@ -188,6 +190,23 @@ O `npm run build` do frontend:
 3. gera `sitemap.xml` e `robots.txt` com o domínio de `VITE_SITE_URL` (avisa se ainda estiver pendente).
 
 ## Deploy
+
+### GitHub Pages (publicado hoje)
+
+O site está no ar em **https://vinicius-navs.github.io/megabyte-site/**, publicado pelo workflow
+[`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml): a cada envio para a branch
+`main` que altere `frontend/`, o GitHub roda lint, testes e build e publica `frontend/dist`.
+
+O GitHub Pages hospeda **apenas arquivos estáticos** — não executa a API nem o PostgreSQL. Por isso,
+nessa publicação o formulário usa `VITE_QUOTE_CHANNEL=whatsapp`: ele valida os campos e abre o
+WhatsApp da MegaByte com a mensagem pronta (nada é gravado; a confirmação diz que falta tocar em
+enviar). Para voltar ao formulário com banco de dados e protocolo, publique também a API (veja as
+opções abaixo) e gere o site com `VITE_QUOTE_CHANNEL=api`.
+
+**Domínio próprio no Pages:** em *Settings → Pages → Custom domain* informe o domínio e configure o
+DNS conforme as instruções do GitHub; depois crie as variáveis do repositório `SITE_URL`
+(ex.: `https://www.megabyte.com.br`) e `BASE_PATH` (`/`) em *Settings → Secrets and variables →
+Actions → Variables* e rode o workflow de novo.
 
 ### Com Docker Compose (site + API + banco em um servidor)
 

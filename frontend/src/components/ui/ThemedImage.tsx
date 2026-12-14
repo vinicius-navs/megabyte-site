@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { publicAsset } from '@/utils/base-path';
 import { cn } from '@/utils/cn';
 
 type ThemedImageProps = {
@@ -27,8 +28,8 @@ export function ThemedImage({
   blend = false,
 }: ThemedImageProps) {
   const style = {
-    '--img-light': `url("${light}")`,
-    '--img-dark': `url("${dark}")`,
+    '--img-light': `url("${publicAsset(light)}")`,
+    '--img-dark': `url("${publicAsset(dark)}")`,
     backgroundSize: fit,
     backgroundPosition: position,
   } as CSSProperties;

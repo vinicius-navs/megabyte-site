@@ -1,6 +1,6 @@
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mockFetch, renderWithProviders } from '@/test/render';
 import { ContactForm } from './ContactForm';
 
@@ -72,6 +72,8 @@ describe('<ContactForm />', () => {
     await user.click(screen.getByRole('button', { name: /Enviar solicitação/ }));
 
     expect(await screen.findByText('Solicitação enviada.')).toBeInTheDocument();
+    // O foco vai para a confirmação (anunciada por leitores de tela).
+    expect(screen.getByRole('status')).toHaveFocus();
     expect(screen.getByText('MB-ABC234')).toBeInTheDocument();
     expect(screen.getByText('Pendente')).toBeInTheDocument();
 
@@ -128,5 +130,49 @@ describe('<ContactForm />', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent(/Não foi possível conectar ao servidor/);
     expect(screen.queryByText('Solicitação enviada.')).not.toBeInTheDocument();
     await waitFor(() => expect(screen.getByRole('button', { name: /Enviar solicitação/ })).toBeEnabled());
+  });
+
+  it('no modo WhatsApp (sem backend) abre o WhatsApp com a mensagem pronta e não grava nada', async () => {
+    const calls = mockFetch({});
+    const open = vi.spyOn(window, 'open').mockReturnValue(null);
+    const user = userEvent.setup();
+    renderWithProviders(<ContactForm channel="whatsapp" />);
+
+    await fillValidForm(user);
+    await user.click(screen.getByRole('button', { name: /Enviar pelo WhatsApp/ }));
+
+    expect(open).toHaveBeenCalledTimes(1);
+    const [url, target, features] = open.mock.calls[0];
+    expect(target).toBe('_blank');
+    expect(features).toContain('noopener');
+    const link = new URL(String(url));
+    expect(link.origin + link.pathname).toBe('https://wa.me/5534988785335');
+    const text = link.searchParams.get('text');
+    expect(text).toContain('*Nome:* Maria da Silva');
+    expect(text).toContain('*Telefone:* (34) 98878-5335');
+    expect(text).toContain('*Serviço:* Upgrades');
+    expect(text).toContain('Quero instalar um SSD no notebook.');
+    expect(text).not.toContain('E-mail');
+
+    // Confirmação honesta: não há protocolo; a pessoa ainda precisa enviar no WhatsApp.
+    const status = await screen.findByRole('status');
+    expect(status).toHaveFocus();
+    expect(status).toHaveTextContent('Para concluir, toque em enviar no WhatsApp.');
+    expect(status).not.toHaveTextContent('Protocolo');
+    expect(screen.getByRole('link', { name: /Abrir o WhatsApp/ })).toHaveAttribute('href', String(url));
+    // Nenhuma chamada à API (nem para listar serviços).
+    expect(calls).toHaveLength(0);
+  });
+
+  it('no modo WhatsApp não abre nada enquanto houver erro de validação', async () => {
+    mockFetch({});
+    const open = vi.spyOn(window, 'open').mockReturnValue(null);
+    const user = userEvent.setup();
+    renderWithProviders(<ContactForm channel="whatsapp" />);
+
+    await user.click(screen.getByRole('button', { name: /Enviar pelo WhatsApp/ }));
+
+    expect(await screen.findByText('Informe seu nome.')).toBeInTheDocument();
+    expect(open).not.toHaveBeenCalled();
   });
 });

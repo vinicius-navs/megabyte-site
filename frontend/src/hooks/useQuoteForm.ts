@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
+import { QUOTE_CHANNEL, type QuoteChannel } from '@/config/features';
+import { FALLBACK_SERVICE_OPTIONS } from '@/config/services';
 import { ApiError } from '@/services/api';
 import { createQuoteRequest } from '@/services/quotes.service';
 import type { QuoteReceipt, QuoteRequestPayload } from '@/types/quote';
 import { maskBrazilianPhone } from '@/utils/phone';
 import { validateQuote, type QuoteErrors, type QuoteField } from '@/utils/quote-validation';
+import { buildQuoteWhatsAppMessage, buildWhatsAppUrl } from '@/utils/whatsapp';
 
 export type FormStatus = 'idle' | 'submitting' | 'success' | 'error';
 
@@ -26,14 +29,18 @@ export const QUOTE_FIELD_ID = (field: string) => `orcamento-${field}`;
  * Estado e regras do formulário de orçamento:
  * validação local → envio à API → validação no backend → gravação no PostgreSQL
  * → confirmação real (protocolo) ou erro tratado.
+ *
+ * No modo "whatsapp" (hospedagem sem backend), a validação local é seguida da abertura
+ * do WhatsApp com a mensagem pronta; a confirmação deixa claro que falta tocar em enviar.
  */
-export function useQuoteForm(initialService = '') {
+export function useQuoteForm(initialService = '', channel: QuoteChannel = QUOTE_CHANNEL) {
   const [values, setValues] = useState<QuoteRequestPayload>({ ...EMPTY, service: initialService });
   const [errors, setErrors] = useState<QuoteErrors>({});
   const [touched, setTouched] = useState<Partial<Record<QuoteField, boolean>>>({});
   const [status, setStatus] = useState<FormStatus>('idle');
   const [serverError, setServerError] = useState<string | null>(null);
   const [receipt, setReceipt] = useState<QuoteReceipt | null>(null);
+  const [whatsAppUrl, setWhatsAppUrl] = useState<string | null>(null);
   const abortRef = useRef<AbortController | null>(null);
 
   useEffect(() => () => abortRef.current?.abort(), []);
@@ -93,6 +100,18 @@ export function useQuoteForm(initialService = '') {
         return;
       }
 
+      if (channel === 'whatsapp') {
+        const serviceName =
+          FALLBACK_SERVICE_OPTIONS.find((option) => option.slug === values.service)?.name ?? values.service;
+        const url = buildWhatsAppUrl(buildQuoteWhatsAppMessage(values, serviceName));
+        // Aberto no próprio clique (gesto do usuário), para não ser bloqueado como pop-up.
+        window.open(url, '_blank', 'noopener,noreferrer');
+        setServerError(null);
+        setWhatsAppUrl(url);
+        setStatus('success');
+        return;
+      }
+
       setStatus('submitting');
       setServerError(null);
       abortRef.current?.abort();
@@ -118,7 +137,7 @@ export function useQuoteForm(initialService = '') {
         setStatus('error');
       }
     },
-    [status, values],
+    [status, values, channel],
   );
 
   const reset = useCallback(() => {
@@ -127,8 +146,20 @@ export function useQuoteForm(initialService = '') {
     setTouched({});
     setServerError(null);
     setReceipt(null);
+    setWhatsAppUrl(null);
     setStatus('idle');
   }, [initialService]);
 
-  return { values, errors, status, serverError, receipt, handleChange, handleBlur, handleSubmit, reset };
+  return {
+    values,
+    errors,
+    status,
+    serverError,
+    receipt,
+    whatsAppUrl,
+    handleChange,
+    handleBlur,
+    handleSubmit,
+    reset,
+  };
 }
